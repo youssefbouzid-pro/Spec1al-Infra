@@ -1,0 +1,161 @@
+SPEC1AL INFRA - USER GUIDE
+==========================
+
+Project folder: /home/kali/SemProject
+Stack: NestJS + MySQL 8.4 LTS (Docker Compose)
+
+------------------------------------------------------------------
+1. BEFORE YOU START
+------------------------------------------------------------------
+- Docker and Docker Compose must be installed and running.
+- The local configuration file .env already exists in this folder.
+  (It is private, do not share or commit it.)
+- Ports used:
+    API        : 3000
+    MySQL      : 3308 on the host (mapped to 3306 inside the container)
+  Port 3308 is used because port 3306 was already taken on this machine.
+- On a brand new machine, create .env first:
+    cp .env.example .env
+  Then edit .env and set a strong JWT_SECRET, and check:
+    PORT=3000
+    MYSQL_PORT=3308
+    DB_PORT=3308
+    MONITORING_INTERVAL_SECONDS=3600   (keeps manual Postman tests deterministic)
+
+------------------------------------------------------------------
+2. START THE PROJECT (fastest way)
+------------------------------------------------------------------
+Open a terminal and run:
+
+  cd /home/kali/SemProject
+  docker compose up -d --build
+
+Wait a few seconds for both services to become "healthy":
+
+  docker compose ps
+
+Expected: semproject-mysql-1 = healthy, semproject-backend-1 = healthy.
+Database migrations run automatically when the backend starts.
+
+Check that the API is alive:
+
+  curl http://localhost:3000/api/v1/health
+
+Expected output: {"status":"ok","service":"Spec1al Infra API",...}
+
+------------------------------------------------------------------
+3. USEFUL LINKS
+------------------------------------------------------------------
+- API base URL   : http://localhost:3000/api/v1
+- Swagger UI     : http://localhost:3000/api/docs
+- OpenAPI JSON   : http://localhost:3000/api/docs-json
+
+------------------------------------------------------------------
+4. VIEW LOGS
+------------------------------------------------------------------
+  docker compose logs -f backend
+  docker compose logs -f mysql
+
+------------------------------------------------------------------
+5. TEST WITH POSTMAN
+------------------------------------------------------------------
+Import these two files in Postman:
+  postman/Spec1al-Infra.postman_collection.json
+  postman/Spec1al-Infra-Local.postman_environment.json
+
+Select the environment "Spec1al Infra - Local", then:
+- run requests from top to bottom, or
+- use the Collection Runner on the whole collection.
+
+The collection is safe to re-run. It contains 7 folders / 74 requests:
+  00 - Health
+  01 - Authentication
+  02 - Users & RBAC
+  03 - Infrastructure
+  04 - Monitoring, Alert Rules & Incidents
+  05 - Dashboard
+  06 - Negative Tests & Integrity
+
+Test accounts defined in the environment:
+  admin@spec1al-infra.io  / AdminPass1   (ADMIN)
+  devops@spec1al-infra.io / DevopsPass1  (DEVOPS)
+  viewer@spec1al-infra.io / ViewerPass1  (VIEWER)
+
+If admin was already registered with another password (for example
+StrongPass1 from the curl example in README), either update
+"adminPassword" in the Postman environment or reset the database:
+  docker compose down -v
+  docker compose up -d --build
+
+Headless run with Newman:
+  npx newman run postman/Spec1al-Infra.postman_collection.json \
+    -e postman/Spec1al-Infra-Local.postman_environment.json
+
+(On this machine npm/npx is broken; a working Newman is available at:
+  /tmp/newman/node_modules/.bin/newman
+ If it was removed, reinstall with:
+  mkdir -p /tmp/newman && cd /tmp/newman && npm init -y && npm i newman )
+
+------------------------------------------------------------------
+6. STOP THE PROJECT
+------------------------------------------------------------------
+  cd /home/kali/SemProject
+  docker compose down
+
+This stops and removes the containers and network.
+The MySQL data is kept in the Docker volume "semproject_mysql_data".
+
+To also erase all data (fresh database):
+  docker compose down -v
+
+------------------------------------------------------------------
+7. MANUAL START WITHOUT DOCKER FOR THE BACKEND
+------------------------------------------------------------------
+Only MySQL in Docker:
+
+  cd /home/kali/SemProject
+  docker compose up -d mysql
+
+In .env make sure:
+  DB_HOST=localhost
+  DB_PORT=3308
+  DB_ALLOW_PUBLIC_KEY_RETRIEVAL=true
+
+Then (if npm works):
+  npm run migration:run
+  npm run start:dev
+
+NOTE: on this machine the system npm is broken
+("LRU is not a constructor"). Use the working npm CLI instead:
+
+  node /tmp/npm-cli/package/bin/npm-cli.js run migration:run
+  node /tmp/npm-cli/package/bin/npm-cli.js run start:dev
+
+For a production-like local run:
+  node /tmp/npm-cli/package/bin/npm-cli.js run build
+  node /tmp/npm-cli/package/bin/npm-cli.js run start:prod
+
+------------------------------------------------------------------
+8. TROUBLESHOOTING
+------------------------------------------------------------------
+- Port 3000 already in use: change PORT in .env and restart.
+- Port 3308 already in use: change MYSQL_PORT and DB_PORT in .env.
+- Backend not healthy: check "docker compose logs backend".
+- Stale database / wrong admin password: "docker compose down -v"
+  then "docker compose up -d --build".
+- After editing .env, restart with:
+    docker compose up -d --force-recreate
+- If automatic monitoring interferes with manual Postman tests,
+  set MONITORING_INTERVAL_SECONDS=3600 in .env and restart.
+
+------------------------------------------------------------------
+9. KEY COMMANDS SUMMARY
+------------------------------------------------------------------
+Start        : docker compose up -d --build
+Status       : docker compose ps
+Logs         : docker compose logs -f backend
+Stop         : docker compose down
+Reset DB     : docker compose down -v
+Health check : curl http://localhost:3000/api/v1/health
+Swagger      : http://localhost:3000/api/docs
+Postman      : import files from the postman/ folder

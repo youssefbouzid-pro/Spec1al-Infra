@@ -1,0 +1,74 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-spec1al_root_dev_password}
+      MYSQL_DATABASE: ${DB_DATABASE:-spec1al_infra}
+      MYSQL_USER: ${DB_USERNAME:-spec1al}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-spec1al_dev_password}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - '${MYSQL_PORT:-3306}:3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'mysqladmin ping -h 127.0.0.1 -u root -p"$$MYSQL_ROOT_PASSWORD" --silent',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  backend:
+    build:
+      context: .
+      target: runtime
+    image: ${IMAGE_NAME:-spec1al-infra-backend}:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      API_PREFIX: api/v1
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: ${DB_USERNAME:-spec1al}
+      DB_PASSWORD: ${DB_PASSWORD:-spec1al_dev_password}
+      DB_DATABASE: ${DB_DATABASE:-spec1al_infra}
+      DB_LOGGING: ${DB_LOGGING:-false}
+      DB_MIGRATIONS_RUN: 'false'
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: ${DB_ALLOW_PUBLIC_KEY_RETRIEVAL:-true}
+      DB_RETRY_ATTEMPTS: ${DB_RETRY_ATTEMPTS:-15}
+      DB_RETRY_DELAY_MS: ${DB_RETRY_DELAY_MS:-3000}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set in .env or the deployment environment}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
+      JWT_ISSUER: ${JWT_ISSUER:-spec1al-infra}
+      BCRYPT_SALT_ROUNDS: ${BCRYPT_SALT_ROUNDS:-12}
+      MONITORING_ENABLED: ${MONITORING_ENABLED:-true}
+      MONITORING_PROVIDER: ${MONITORING_PROVIDER:-simulated}
+      MONITORING_INTERVAL_SECONDS: ${MONITORING_INTERVAL_SECONDS:-30}
+      AUTH_RATE_LIMIT_TTL_SECONDS: ${AUTH_RATE_LIMIT_TTL_SECONDS:-60}
+      AUTH_RATE_LIMIT_MAX: ${AUTH_RATE_LIMIT_MAX:-10}
+      RATE_LIMIT_TTL_SECONDS: ${RATE_LIMIT_TTL_SECONDS:-60}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-300}
+      RUN_MIGRATIONS: ${RUN_MIGRATIONS:-true}
+    ports:
+      - '${PORT:-3000}:3000'
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:3000/api/v1/health || exit 1']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  mysql_data:
