@@ -41,9 +41,9 @@ async function bootstrap(): Promise<void> {
   const document = SwaggerModule.createDocument(
     app,
     new DocumentBuilder()
-      .setTitle('Spec1al Infra API')
+      .setTitle('Spec1al-Infra API')
       .setDescription(
-        'Spec1al Infra - mini cloud infrastructure management platform. Manage projects, teams, servers, applications, monitoring metrics, alert rules, incidents and dashboards.',
+        'Spec1al-Infra - mini cloud infrastructure management platform. Manage projects, teams, servers, applications, monitoring metrics, alert rules, incidents and dashboards.',
       )
       .setVersion('1.0.0')
       .addBearerAuth(
@@ -64,7 +64,7 @@ async function bootstrap(): Promise<void> {
 
   const port = Number(configService.get<string>('PORT', '3000'));
   await app.listen(port, '0.0.0.0');
-  logger.log(`Spec1al Infra API listening on http://localhost:${port}/${apiPrefix}`);
+  logger.log(`Spec1al-Infra API listening on http://localhost:${port}/${apiPrefix}`);
   logger.log(`Swagger documentation available at http://localhost:${port}/api/docs`);
 }
 

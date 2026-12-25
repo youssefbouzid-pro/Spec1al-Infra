@@ -5,7 +5,7 @@ import { LoginForm } from './login-form';
 
 export const metadata: Metadata = {
   title: 'Sign in',
-  description: 'Sign in to your CloudOps Manager workspace.',
+  description: 'Sign in to your Spec1al-Infra workspace.',
 };
 
 export default function LoginPage() {

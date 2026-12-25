@@ -375,7 +375,7 @@ function AppearanceSection() {
         <div className="border-b pb-4">
           <h2 className="text-base font-semibold">Appearance</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Choose how CloudOps looks on this browser. The preference is stored locally and applied instantly.
+            Choose how Spec1al-Infra looks on this browser. The preference is stored locally and applied instantly.
           </p>
         </div>
         <div role="radiogroup" aria-label="Theme" className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -582,7 +582,7 @@ function UsersSection({ currentUser }: { currentUser: User }) {
             description={
               hasFilters
                 ? 'Try a different name, email or role filter.'
-                : 'Create a user account to give a teammate access to CloudOps.'
+                : 'Create a user account to give a teammate access to Spec1al-Infra.'
             }
             action={
               hasFilters ? (
@@ -713,7 +713,7 @@ function UsersSection({ currentUser }: { currentUser: User }) {
         description={
           <>
             <strong>{deleting?.fullName}</strong> ({deleting?.email}) will permanently lose access to
-            CloudOps. They will be removed from teams they belong to.
+            Spec1al-Infra. They will be removed from teams they belong to.
           </>
         }
         confirmLabel="Delete user"

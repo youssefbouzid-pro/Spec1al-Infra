@@ -154,7 +154,7 @@ export function GlobalSearchDialog({
       <DialogContent className="top-[12%] max-w-xl translate-y-0 gap-0 overflow-hidden p-0" showCloseButton={false}>
         <DialogTitle className="sr-only">Global search</DialogTitle>
         <DialogDescription className="sr-only">
-          Search projects, teams, servers and applications across CloudOps Manager.
+          Search projects, teams, servers and applications across Spec1al-Infra.
         </DialogDescription>
         <div className="flex items-center gap-2 border-b px-3.5">
           <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />

@@ -1,6 +1,6 @@
-# Development Progress — Spec1al Infra Backend
+# Development Progress — Spec1al-Infra Backend
 
-Project: **Spec1al Infra** (mini cloud infrastructure management platform)
+Project: **Spec1al-Infra** (mini cloud infrastructure management platform)
 Academic year: 2026–2027
 Stack: NestJS 11, TypeScript, MySQL 8.4 LTS, TypeORM, mysql2, JWT/Passport, RBAC, Swagger, Jest, Docker.
 
@@ -24,7 +24,7 @@ All phases are implemented and verified. Details of what was built, files touche
 6. Production readiness: Swagger, Dockerfile, Compose (MySQL 8.4 + volume + health checks), env example, tests, README.
 
 ### Naming
-- Application branded as **Spec1al Infra** in package metadata, Swagger title, JWT issuer (`spec1al-infra`), Docker image name (`spec1al-infra-backend`), database name (`spec1al_infra`) and documentation.
+- Application branded as **Spec1al-Infra** in package metadata, Swagger title, JWT issuer (`spec1al-infra`), Docker image name (`spec1al-infra-backend`), database name (`spec1al_infra`) and documentation.
 
 ### Files created (Phase 1)
 `package.json`, `package-lock.json`, `tsconfig.json`, `tsconfig.build.json`, `nest-cli.json`, `eslint.config.mjs`, `.prettierrc`, `.gitignore`, `.env.example`, directory scaffold under `src/`.

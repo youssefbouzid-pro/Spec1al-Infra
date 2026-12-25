@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
-import { CloudCog, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { Sidebar, useSidebarCollapsed } from '@/components/layout/sidebar';
 import { Topbar } from '@/components/layout/topbar';
 import { GlobalSearchDialog } from '@/components/layout/global-search-dialog';
@@ -12,12 +13,18 @@ import { cn } from '@/lib/utils';
 function FullPageLoader() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-background" role="status">
-      <span className="flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
-        <CloudCog className="size-6" aria-hidden="true" />
-      </span>
+      <Image
+        src="/icons/icon-192.png"
+        alt="Spec1al-Infra"
+        width={44}
+        height={44}
+        unoptimized
+        priority
+        className="size-11 rounded-xl shadow-sm"
+      />
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-        Loading your workspace…
+        Loading Spec1al-Infra workspace…
       </div>
     </div>
   );

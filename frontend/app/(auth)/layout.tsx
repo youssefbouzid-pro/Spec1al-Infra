@@ -1,4 +1,5 @@
-import { CloudCog, Server, ShieldCheck, Activity } from 'lucide-react';
+import Image from 'next/image';
+import { Server, ShieldCheck, Activity } from 'lucide-react';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
 
 const FEATURES = [
@@ -45,18 +46,19 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             className="pointer-events-none absolute -bottom-40 -left-24 size-[360px] rounded-full bg-sky-500/10 blur-3xl"
           />
 
-          <div className="relative z-10 flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
-              <CloudCog className="size-6" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-base font-semibold leading-tight tracking-tight text-white">
-                CloudOps Manager
-              </p>
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-sidebar-muted">
-                Infrastructure console
-              </p>
-            </div>
+          <div className="relative z-10">
+            <Image
+              src="/brand/special-infra-logo-reversed.svg"
+              alt="Spec1al-Infra"
+              width={364}
+              height={84}
+              unoptimized
+              priority
+              className="h-10 w-auto"
+            />
+            <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.18em] text-sidebar-muted">
+              Infrastructure console
+            </p>
           </div>
 
           <div className="relative z-10 my-auto max-w-lg py-12">
@@ -93,22 +95,34 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </div>
 
           <p className="relative z-10 text-xs text-sidebar-muted">
-            © {new Date().getFullYear()} CloudOps Manager. All systems operational.
+            © {new Date().getFullYear()} Spec1al-Infra. All systems operational.
           </p>
         </aside>
 
         <main className="flex flex-col px-4 py-10 sm:px-8">
           <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center">
-            <div className="mb-8 flex items-center gap-3 lg:hidden">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
-                <CloudCog className="size-6" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-base font-semibold leading-tight tracking-tight">CloudOps Manager</p>
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-                  Infrastructure console
-                </p>
-              </div>
+            <div className="mb-8 lg:hidden">
+              <Image
+                src="/brand/special-infra-logo-primary.svg"
+                alt="Spec1al-Infra"
+                width={364}
+                height={84}
+                unoptimized
+                priority
+                className="h-9 w-auto dark:hidden"
+              />
+              <Image
+                src="/brand/special-infra-logo-reversed.svg"
+                alt="Spec1al-Infra"
+                width={364}
+                height={84}
+                unoptimized
+                priority
+                className="hidden h-9 w-auto dark:block"
+              />
+              <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                Infrastructure console
+              </p>
             </div>
             {children}
           </div>

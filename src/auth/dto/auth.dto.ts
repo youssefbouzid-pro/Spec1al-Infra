@@ -28,7 +28,7 @@ export class RegisterDto {
   })
   password: string;
 
-  @ApiProperty({ example: 'Spec1al Infra Administrator' })
+  @ApiProperty({ example: 'Spec1al-Infra Administrator' })
   @IsString()
   @MinLength(2)
   @MaxLength(150)

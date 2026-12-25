@@ -6,5 +6,5 @@ if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
   node ./node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js
 fi
 
-echo "[entrypoint] Starting Spec1al Infra API..."
+echo "[entrypoint] Starting Spec1al-Infra API..."
 exec "$@"

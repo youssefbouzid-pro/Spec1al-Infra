@@ -1,8 +1,8 @@
 {
   "info": {
     "_postman_id": "91a243ee-1fb0-4fa0-8008-81fc41967bd0",
-    "name": "Spec1al Infra API - Local",
-    "description": "End-to-end Postman collection for Spec1al Infra backend (NestJS + MySQL 8.4). Run the environment 'Spec1al Infra - Local' and execute the collection top-to-bottom (Collection Runner). Health Check must run first: it initializes runId used for unique names. The collection creates real records, validates RBAC, CRUD, monitoring, alerting, dashboard and negative cases.",
+    "name": "Spec1al-Infra API - Local",
+    "description": "End-to-end Postman collection for Spec1al-Infra backend (NestJS + MySQL 8.4). Run the environment 'Spec1al-Infra - Local' and execute the collection top-to-bottom (Collection Runner). Health Check must run first: it initializes runId used for unique names. The collection creates real records, validates RBAC, CRUD, monitoring, alerting, dashboard and negative cases.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -53,7 +53,7 @@
                   "pm.test('service is healthy', () => {",
                   "  const json = pm.response.json();",
                   "  pm.expect(json.status).to.eql('ok');",
-                  "  pm.expect(json.service).to.include('Spec1al Infra');",
+                  "  pm.expect(json.service).to.include('Spec1al-Infra');",
                   "});"
                 ]
               }
@@ -92,7 +92,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\",\n  \"fullName\": \"Spec1al Infra Administrator\"\n}",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\",\n  \"fullName\": \"Spec1al-Infra Administrator\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

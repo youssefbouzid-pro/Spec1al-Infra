@@ -1,6 +1,6 @@
-# Frontend Progress — CloudOps Manager
+# Frontend Progress — Spec1al-Infra
 
-Project: **Spec1al Infra / CloudOps Manager**
+Project: **Spec1al-Infra**
 Academic year: 2026–2027
 Stack: Next.js 15.5 (App Router), React 19, TypeScript 5, Tailwind CSS 3.4, Radix UI, TanStack Query 5, React Hook Form + Zod, Recharts, Lucide, Sonner.
 

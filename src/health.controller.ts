@@ -19,7 +19,7 @@ export class HealthController {
     }
     return {
       status: 'ok',
-      service: 'Spec1al Infra API',
+      service: 'Spec1al-Infra API',
       timestamp: new Date().toISOString(),
     };
   }

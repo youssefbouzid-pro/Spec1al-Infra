@@ -1,7 +1,7 @@
 {
   "name": "spec1al-infra-backend",
   "version": "1.0.0",
-  "description": "Spec1al Infra - mini cloud infrastructure management platform (NestJS + MySQL 8.4 LTS)",
+  "description": "Spec1al-Infra - mini cloud infrastructure management platform (NestJS + MySQL 8.4 LTS)",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {

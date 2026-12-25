@@ -1,6 +1,6 @@
-# Spec1al Infra — Cloud Infrastructure Management Platform
+# Spec1al-Infra — Cloud Infrastructure Management Platform
 
-Spec1al Infra is a mini cloud infrastructure management platform built as an academic project (2026–2027). It lets teams manage projects, environments, servers, deployed applications, monitoring metrics, alert rules and incidents, and exposes an aggregated infrastructure dashboard.
+Spec1al-Infra is a mini cloud infrastructure management platform built as an academic project (2026–2027). It lets teams manage projects, environments, servers, deployed applications, monitoring metrics, alert rules and incidents, and exposes an aggregated infrastructure dashboard.
 
 This repository contains the complete **NestJS + TypeScript + MySQL 8.4 LTS + TypeORM** backend and the **Next.js 15 + React 19 + Tailwind CSS** web frontend in [`frontend/`](frontend/). See [`FRONTEND_PROGRESS.md`](FRONTEND_PROGRESS.md) for the frontend implementation and verification log.
 
@@ -657,7 +657,7 @@ Two ready-to-import files live in `postman/`:
 ### Using Postman
 
 1. Make sure the API is running (`docker compose up -d --build` or `npm run start:prod`).
-2. In Postman: **Import** both files, then select the **Spec1al Infra - Local** environment.
+2. In Postman: **Import** both files, then select the **Spec1al-Infra - Local** environment.
 3. Run the requests top to bottom, or use the Collection Runner on the whole collection.
 
 What the collection covers:

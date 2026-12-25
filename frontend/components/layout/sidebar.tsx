@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronLeft, ChevronRight, CloudCog, LogOut, Settings, UserCog } from 'lucide-react';
+import { ChevronLeft, ChevronRight, LogOut, Settings, UserCog } from 'lucide-react';
 import { NAV_GROUPS, type NavItem } from '@/components/layout/nav-items';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -38,21 +39,32 @@ function Brand({ collapsed }: { collapsed: boolean }) {
         'flex items-center gap-3 rounded-lg px-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-white/40',
         collapsed && 'justify-center',
       )}
-      aria-label="CloudOps Manager home"
+      aria-label="Spec1al-Infra home"
     >
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-        <CloudCog className="size-5" aria-hidden="true" />
-      </span>
-      {!collapsed ? (
+      {collapsed ? (
+        <Image
+          src="/brand/special-infra-symbol-reversed.svg"
+          alt="Spec1al-Infra"
+          width={64}
+          height={64}
+          unoptimized
+          className="size-8 shrink-0"
+        />
+      ) : (
         <span className="min-w-0">
-          <span className="block truncate text-[15px] font-semibold leading-tight tracking-tight text-white">
-            CloudOps Manager
-          </span>
-          <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-sidebar-muted">
+          <Image
+            src="/brand/special-infra-logo-reversed.svg"
+            alt="Spec1al-Infra"
+            width={364}
+            height={84}
+            unoptimized
+            className="h-9 w-auto"
+          />
+          <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.14em] text-sidebar-muted">
             Infrastructure console
           </span>
         </span>
-      ) : null}
+      )}
     </Link>
   );
 }
