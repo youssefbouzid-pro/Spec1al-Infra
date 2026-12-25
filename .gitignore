@@ -19,5 +19,7 @@ npm-debug.log*
 .vscode/
 .DS_Store
 
-# local credentials
+# local credentials and notes
 Table-plusCreds
+domains.txt
+guideutilisation.txt
