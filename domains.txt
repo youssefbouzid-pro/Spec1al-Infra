@@ -1,0 +1,38 @@
+Frontend Application
+http://localhost:3001/
+http://localhost:3001/login
+http://localhost:3001/register
+http://localhost:3001/projects
+http://localhost:3001/projects/1
+http://localhost:3001/teams
+http://localhost:3001/teams/1
+http://localhost:3001/environments
+http://localhost:3001/applications
+http://localhost:3001/servers
+http://localhost:3001/servers/1
+http://localhost:3001/servers/1?tab=monitoring
+http://localhost:3001/monitoring
+http://localhost:3001/monitoring?serverId=1
+http://localhost:3001/alerts
+http://localhost:3001/alerts?alertId=1
+http://localhost:3001/alerts?status=ACTIVE
+http://localhost:3001/alerts?serverId=1&severity=HIGH
+http://localhost:3001/alert-rules
+http://localhost:3001/alert-rules?serverId=1&metricType=CPU
+http://localhost:3001/settings
+http://localhost:3001/settings?tab=profile
+http://localhost:3001/settings?tab=security
+http://localhost:3001/settings?tab=appearance
+http://localhost:3001/settings?tab=users
+
+Frontend Internal Endpoints
+http://localhost:3001/api/auth/login
+http://localhost:3001/api/auth/logout
+http://localhost:3001/api/auth/register
+http://localhost:3001/api/backend
+
+Backend API
+http://localhost:3000/api/v1
+http://localhost:3000/api/v1/health
+http://localhost:3000/api/docs
+http://localhost:3000/api/docs-json
